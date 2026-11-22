@@ -1,6 +1,6 @@
 cask "nativeterm" do
-  version "1.0.0"
-  sha256 "87a40a04ff913a7683bc2060fd07a5dd7d8a2a27538888fb328c7b962bcd0804"
+  version "1.0.1"
+  sha256 "e9ca2efc91de67945472a1c3020b972fda6e9d56ebfffc2951dc2ac8a0488a0b"
 
   url "https://nativeterm.app/download/NativeTerm-#{version}.dmg"
   name "NativeTerm"
