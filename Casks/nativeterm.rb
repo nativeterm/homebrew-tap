@@ -1,6 +1,6 @@
 cask "nativeterm" do
-  version "1.0.1"
-  sha256 "e9ca2efc91de67945472a1c3020b972fda6e9d56ebfffc2951dc2ac8a0488a0b"
+  version "1.1.0"
+  sha256 "acb324e80d95f4aeb6f6bd2bc171e10c4ca777c93c191499b36b18197a3a1335"
 
   url "https://nativeterm.app/download/NativeTerm-#{version}.dmg"
   name "NativeTerm"
@@ -29,4 +29,12 @@ cask "nativeterm" do
     "~/Library/Preferences/app.nativeterm.NativeTerm.plist",
     "~/Library/Saved Application State/app.nativeterm.NativeTerm.savedState",
   ]
+
+  # Session history adds four lines to ~/.zshrc. A cask can't safely edit someone's shell config, so it says so;
+  # the lines do nothing once the app's data is gone (they only source a file if it exists).
+  caveats <<~EOS
+    If you turned on Session History, turn it off in NativeTerm › Settings before uninstalling,
+    so NativeTerm removes its lines from ~/.zshrc. Otherwise you can delete the block between
+    "# >>> NativeTerm session history >>>" and "# <<< NativeTerm session history <<<" yourself.
+  EOS
 end
